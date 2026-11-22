@@ -47,6 +47,30 @@ function normalizeRegistrationInput(body) {
   };
 }
 
+function normalizeLoginInput(body) {
+  const { email, password } = body || {};
+
+  if (typeof email !== 'string' || !email.trim()) {
+    throw validationError('Email is required.');
+  }
+
+  if (typeof password !== 'string' || !password) {
+    throw validationError('Password is required.');
+  }
+
+  return {
+    email: email.trim().toLowerCase(),
+    password,
+  };
+}
+
+function sendInvalidCredentials(response) {
+  return response.status(401).json({
+    success: false,
+    message: 'Invalid email or password.',
+  });
+}
+
 async function registerUser(request, response, next) {
   try {
     const { name, email, password } = normalizeRegistrationInput(request.body);
@@ -90,6 +114,41 @@ async function registerUser(request, response, next) {
   }
 }
 
+async function loginUser(request, response, next) {
+  try {
+    const { email, password } = normalizeLoginInput(request.body);
+    const databasePool = getDatabasePool();
+    const [users] = await databasePool.execute(
+      'SELECT id, name, email, password_hash FROM users WHERE email = ? LIMIT 1',
+      [email]
+    );
+    const user = users[0];
+
+    if (!user) {
+      return sendInvalidCredentials(response);
+    }
+
+    const passwordMatches = await bcrypt.compare(password, user.password_hash);
+
+    if (!passwordMatches) {
+      return sendInvalidCredentials(response);
+    }
+
+    return response.status(200).json({
+      success: true,
+      message: 'Login successful.',
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+      },
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
 module.exports = {
   registerUser,
+  loginUser,
 };
