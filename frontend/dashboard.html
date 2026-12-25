@@ -10,50 +10,106 @@
     <title>Dashboard | LifeOS</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="/" aria-label="LifeOS home">LifeOS</a>
-      <button id="logout-button" class="button button--secondary" type="button">
-        Log out
-      </button>
-    </header>
+  <body class="dashboard-page">
+    <div class="dashboard-app">
+      <aside class="dashboard-sidebar">
+        <a class="brand" href="/" aria-label="LifeOS home">LifeOS</a>
 
-    <main class="dashboard-shell" aria-labelledby="dashboard-title">
-      <section id="dashboard-loading" class="loading-card" aria-live="polite">
-        Verifying your session…
-      </section>
+        <nav class="dashboard-nav" aria-label="Dashboard navigation">
+          <a href="#dashboard-overview" aria-current="page">Dashboard</a>
+          <a href="#tasks-overview">Tasks</a>
+          <a href="#goals-overview">Goals</a>
+          <a href="#habits-overview">Habits</a>
+          <a href="#calendar-coming-soon">Calendar</a>
+        </nav>
 
-      <section id="dashboard-content" hidden>
-        <p class="eyebrow">YOUR WORKSPACE</p>
-        <h1 id="dashboard-title">Welcome, <span id="dashboard-name"></span></h1>
-        <p class="intro">
-          Your LifeOS workspace is ready. Tasks, habits, goals, and insights will
-          appear here as they are added.
-        </p>
+        <div class="dashboard-sidebar-footer">
+          <p>Build your focused life, one step at a time.</p>
+          <button id="logout-button" class="button button--secondary" type="button">
+            Log out
+          </button>
+        </div>
+      </aside>
 
-        <section class="profile-card" aria-labelledby="profile-title">
-          <p class="card-label">SIGNED-IN PROFILE</p>
-          <h2 id="profile-title">Account details</h2>
-          <dl class="profile-list">
-            <div>
-              <dt>Name</dt>
-              <dd id="profile-name"></dd>
-            </div>
-            <div>
-              <dt>Email</dt>
-              <dd id="profile-email"></dd>
-            </div>
-          </dl>
+      <main class="dashboard-main" aria-labelledby="dashboard-title">
+        <section id="dashboard-loading" class="loading-card" aria-live="polite">
+          Verifying your session…
         </section>
-      </section>
 
-      <p
-        id="dashboard-message"
-        class="form-message"
-        role="status"
-        aria-live="polite"
-      ></p>
-    </main>
+        <section id="dashboard-content" hidden>
+          <header class="dashboard-topbar">
+            <div>
+              <p class="eyebrow">YOUR WORKSPACE</p>
+              <h1 id="dashboard-title">
+                Welcome back, <span id="dashboard-name"></span>
+              </h1>
+              <p class="intro">
+                Here is a quick view of the routines and goals you are building.
+              </p>
+            </div>
+          </header>
+
+          <section id="dashboard-overview" class="overview-section" aria-labelledby="overview-title">
+            <div class="section-heading">
+              <div>
+                <p class="card-label">AT A GLANCE</p>
+                <h2 id="overview-title">Your overview</h2>
+              </div>
+              <p>Start small. Your progress will grow here.</p>
+            </div>
+
+            <div class="overview-grid">
+              <article id="tasks-overview" class="overview-card" aria-labelledby="tasks-title">
+                <p class="card-label">TASKS</p>
+                <p class="overview-value">0</p>
+                <h2 id="tasks-title">Tasks to focus on</h2>
+                <p>Your task list will appear here when task management is added.</p>
+                <span class="overview-status">Summary coming soon</span>
+              </article>
+
+              <article id="goals-overview" class="overview-card" aria-labelledby="goals-title">
+                <p class="card-label">GOALS</p>
+                <p class="overview-value">0</p>
+                <h2 id="goals-title">Goals in progress</h2>
+                <p>Your longer-term goals and progress will appear here.</p>
+                <span class="overview-status">Summary coming soon</span>
+              </article>
+
+              <article id="habits-overview" class="overview-card" aria-labelledby="habits-title">
+                <p class="card-label">HABITS</p>
+                <p class="overview-value">0</p>
+                <h2 id="habits-title">Habits to nurture</h2>
+                <p>Your daily routines and streaks will appear here.</p>
+                <span class="overview-status">Summary coming soon</span>
+              </article>
+            </div>
+          </section>
+
+          <section
+            id="calendar-coming-soon"
+            class="coming-soon-card"
+            aria-labelledby="calendar-title"
+          >
+            <div>
+              <p class="card-label">CALENDAR</p>
+              <h2 id="calendar-title">Plan your time in one place</h2>
+              <p>
+                Calendar planning is coming soon. It will bring your tasks, goals,
+                and habits into a clearer daily view.
+              </p>
+            </div>
+            <span class="coming-soon-badge">Coming soon</span>
+          </section>
+        </section>
+
+        <p
+          id="dashboard-message"
+          class="form-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </main>
+    </div>
 
     <script defer src="js/auth.js"></script>
     <script defer src="js/dashboard.js"></script>

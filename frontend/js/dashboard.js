@@ -3,8 +3,6 @@
   const contentElement = document.querySelector('#dashboard-content');
   const messageElement = document.querySelector('#dashboard-message');
   const nameElement = document.querySelector('#dashboard-name');
-  const profileNameElement = document.querySelector('#profile-name');
-  const profileEmailElement = document.querySelector('#profile-email');
   const logoutButton = document.querySelector('#logout-button');
 
   function showMessage(message) {
@@ -19,8 +17,6 @@
 
   function displayProfile(user) {
     nameElement.textContent = user.name;
-    profileNameElement.textContent = user.name;
-    profileEmailElement.textContent = user.email;
     loadingElement.hidden = true;
     contentElement.hidden = false;
   }
