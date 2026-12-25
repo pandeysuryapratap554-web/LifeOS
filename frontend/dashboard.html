@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Your protected LifeOS dashboard."
+    />
+    <title>Dashboard | LifeOS</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="LifeOS home">LifeOS</a>
+      <button id="logout-button" class="button button--secondary" type="button">
+        Log out
+      </button>
+    </header>
+
+    <main class="dashboard-shell" aria-labelledby="dashboard-title">
+      <section id="dashboard-loading" class="loading-card" aria-live="polite">
+        Verifying your session…
+      </section>
+
+      <section id="dashboard-content" hidden>
+        <p class="eyebrow">YOUR WORKSPACE</p>
+        <h1 id="dashboard-title">Welcome, <span id="dashboard-name"></span></h1>
+        <p class="intro">
+          Your LifeOS workspace is ready. Tasks, habits, goals, and insights will
+          appear here as they are added.
+        </p>
+
+        <section class="profile-card" aria-labelledby="profile-title">
+          <p class="card-label">SIGNED-IN PROFILE</p>
+          <h2 id="profile-title">Account details</h2>
+          <dl class="profile-list">
+            <div>
+              <dt>Name</dt>
+              <dd id="profile-name"></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd id="profile-email"></dd>
+            </div>
+          </dl>
+        </section>
+      </section>
+
+      <p
+        id="dashboard-message"
+        class="form-message"
+        role="status"
+        aria-live="polite"
+      ></p>
+    </main>
+
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/dashboard.js"></script>
+  </body>
+</html>

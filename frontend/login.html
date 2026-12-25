@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Log in to access your LifeOS workspace."
+    />
+    <title>Log in | LifeOS</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="LifeOS home">LifeOS</a>
+      <nav class="site-nav" aria-label="Account navigation">
+        <span>New to LifeOS?</span>
+        <a href="register.html">Create account</a>
+      </nav>
+    </header>
+
+    <main class="auth-shell">
+      <section class="auth-card" aria-labelledby="login-title">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h1 id="login-title">Log in to LifeOS</h1>
+        <p class="auth-intro">
+          Continue with the goals and routines that matter to you.
+        </p>
+
+        <form id="login-form" class="auth-form" novalidate>
+          <div class="form-field">
+            <label for="login-email">Email address</label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="login-password">Password</label>
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <p
+            id="login-form-message"
+            class="form-message"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <button id="login-submit-button" class="button button--full" type="submit">
+            Log in
+          </button>
+        </form>
+
+        <p class="auth-footer">
+          Need an account? <a href="register.html">Create one</a>
+        </p>
+      </section>
+    </main>
+
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/login.js"></script>
+  </body>
+</html>

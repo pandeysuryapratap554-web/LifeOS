@@ -11,13 +11,27 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <main class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="LifeOS home">LifeOS</a>
+      <nav class="site-nav" aria-label="Account navigation">
+        <a href="login.html">Log in</a>
+        <a class="button-link button-link--compact" href="register.html">
+          Create account
+        </a>
+      </nav>
+    </header>
+
+    <main class="page-shell landing-shell">
       <section class="hero" aria-labelledby="page-title">
         <p class="eyebrow">PERSONAL PRODUCTIVITY PLATFORM</p>
         <h1 id="page-title">LifeOS</h1>
         <p class="intro">
           A focused space for your tasks, habits, goals, expenses, and progress.
         </p>
+        <div class="hero-actions">
+          <a class="button-link" href="register.html">Create your account</a>
+          <a class="text-link" href="login.html">I already have an account</a>
+        </div>
       </section>
 
       <section class="status-card" aria-labelledby="api-status-title">
@@ -28,10 +42,10 @@
         <p id="api-status" class="status-message" role="status" aria-live="polite">
           Check whether the LifeOS API is available.
         </p>
-        <button id="check-api-button" type="button">Check API Status</button>
+        <button id="check-api-button" type="button">Check API status</button>
       </section>
     </main>
 
-    <script src="js/app.js"></script>
+    <script defer src="js/app.js"></script>
   </body>
 </html>

@@ -12,20 +12,70 @@
 body {
   min-width: 320px;
   margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgb(214 235 218 / 65%), transparent 32rem),
+    #f4f7f3;
 }
 
-button {
+button,
+input {
   font: inherit;
 }
 
-.page-shell {
-  width: min(100% - 2rem, 760px);
-  min-height: 100vh;
-  display: grid;
-  align-content: center;
-  gap: 2rem;
+a {
+  color: #245c35;
+  font-weight: 700;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.16em;
+}
+
+a:hover {
+  color: #174725;
+}
+
+.site-header {
+  width: min(100% - 2rem, 1100px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   margin: 0 auto;
-  padding: 3rem 0;
+  padding: 1.5rem 0;
+}
+
+.brand {
+  color: #19251f;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #526158;
+  font-size: 0.9rem;
+}
+
+.page-shell,
+.auth-shell,
+.dashboard-shell {
+  width: min(100% - 2rem, 1100px);
+  margin: 0 auto;
+}
+
+.page-shell {
+  display: grid;
+  gap: 3rem;
+  padding: clamp(3rem, 8vw, 7rem) 0;
+}
+
+.landing-shell {
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  align-items: center;
 }
 
 .hero {
@@ -44,13 +94,15 @@ button {
 h1,
 h2,
 .intro,
-.status-message {
+.status-message,
+.auth-intro,
+.form-message {
   margin-top: 0;
 }
 
 h1 {
-  margin-bottom: 0.75rem;
-  font-size: clamp(3rem, 10vw, 5rem);
+  margin-bottom: 1rem;
+  font-size: clamp(2.75rem, 8vw, 5rem);
   letter-spacing: -0.07em;
   line-height: 0.95;
 }
@@ -67,10 +119,21 @@ h2 {
   line-height: 1.6;
 }
 
-.status-card {
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.status-card,
+.auth-card,
+.profile-card,
+.loading-card {
   display: grid;
   gap: 1.25rem;
-  padding: 2rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
   border: 1px solid #d7e1d8;
   border-radius: 1rem;
   background: #ffffff;
@@ -91,27 +154,257 @@ h2 {
   color: #b42318;
 }
 
-button {
+.button,
+.button-link {
   width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0.75rem 1rem;
   border: 0;
   border-radius: 0.5rem;
   color: #ffffff;
   background: #245c35;
   font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
   cursor: pointer;
 }
 
-button:hover {
+.button:hover,
+.button-link:hover {
   background: #174725;
+  color: #ffffff;
 }
 
-button:focus-visible {
+.button:focus-visible,
+.button-link:focus-visible,
+a:focus-visible,
+input:focus-visible {
   outline: 3px solid #7ab68b;
   outline-offset: 3px;
 }
 
-button:disabled {
+.button:disabled {
   cursor: wait;
   opacity: 0.7;
+}
+
+.button-link--compact {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.button--secondary {
+  color: #245c35;
+  border: 1px solid #b7cbb9;
+  background: #ffffff;
+}
+
+.button--secondary:hover {
+  color: #174725;
+  background: #edf5ee;
+}
+
+.button--full {
+  width: 100%;
+}
+
+.text-link {
+  width: fit-content;
+}
+
+.auth-shell {
+  min-height: calc(100vh - 5.5rem);
+  display: grid;
+  place-items: center;
+  padding: clamp(2rem, 7vw, 5rem) 0;
+}
+
+.auth-card {
+  width: min(100%, 500px);
+}
+
+.auth-card h1 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(2.25rem, 7vw, 3.5rem);
+}
+
+.auth-intro {
+  margin-bottom: 0.5rem;
+  color: #526158;
+  line-height: 1.6;
+}
+
+.auth-form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.form-field label {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.form-field input {
+  width: 100%;
+  min-height: 2.8rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #b7cbb9;
+  border-radius: 0.5rem;
+  color: #19251f;
+  background: #ffffff;
+}
+
+.form-field input:hover {
+  border-color: #789d7e;
+}
+
+.form-field input:focus {
+  border-color: #245c35;
+}
+
+.field-hint {
+  margin: 0;
+  color: #647268;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.form-message {
+  min-height: 1.25rem;
+  margin-bottom: 0;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.form-message.is-error,
+.form-message.is-success {
+  padding: 0.75rem;
+}
+
+.form-message.is-error {
+  color: #9f1c14;
+  background: #fff1ef;
+}
+
+.form-message.is-success {
+  color: #176b37;
+  background: #eaf7ed;
+}
+
+.auth-footer {
+  margin: 0;
+  color: #526158;
+  text-align: center;
+}
+
+.dashboard-shell {
+  padding: clamp(3rem, 8vw, 6rem) 0;
+}
+
+.dashboard-shell > * + * {
+  margin-top: 2rem;
+}
+
+.dashboard-shell h1 {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+}
+
+.profile-card {
+  width: min(100%, 620px);
+  margin-top: 3rem;
+}
+
+.profile-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.profile-list div {
+  display: grid;
+  gap: 0.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e4ece5;
+}
+
+.profile-list dt {
+  color: #647268;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.profile-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.loading-card {
+  width: min(100%, 620px);
+  color: #526158;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  .landing-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .status-card {
+    max-width: 590px;
+  }
+}
+
+@media (max-width: 500px) {
+  .site-header {
+    align-items: flex-start;
+  }
+
+  .site-nav {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    text-align: right;
+  }
+
+  .site-nav span {
+    width: 100%;
+  }
+
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hero-actions .button-link,
+  .hero-actions .text-link {
+    width: 100%;
+  }
+
+  .hero-actions .text-link {
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
 }

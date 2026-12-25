@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Create your LifeOS account to begin organizing your work and goals."
+    />
+    <title>Create account | LifeOS</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="LifeOS home">LifeOS</a>
+      <nav class="site-nav" aria-label="Account navigation">
+        <span>Already have an account?</span>
+        <a href="login.html">Log in</a>
+      </nav>
+    </header>
+
+    <main class="auth-shell">
+      <section class="auth-card" aria-labelledby="register-title">
+        <p class="eyebrow">GET STARTED</p>
+        <h1 id="register-title">Create your account</h1>
+        <p class="auth-intro">
+          Set up your private LifeOS workspace in a few moments.
+        </p>
+
+        <form id="register-form" class="auth-form" novalidate>
+          <div class="form-field">
+            <label for="register-name">Name</label>
+            <input
+              id="register-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              maxlength="100"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="register-email">Email address</label>
+            <input
+              id="register-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="register-password">Password</label>
+            <input
+              id="register-password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              aria-describedby="password-help"
+              required
+            />
+            <p id="password-help" class="field-hint">
+              Use at least 8 characters.
+            </p>
+          </div>
+
+          <div class="form-field">
+            <label for="register-password-confirmation">Confirm password</label>
+            <input
+              id="register-password-confirmation"
+              name="passwordConfirmation"
+              type="password"
+              autocomplete="new-password"
+              required
+            />
+          </div>
+
+          <p
+            id="register-form-message"
+            class="form-message"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <button id="register-submit-button" class="button button--full" type="submit">
+            Create account
+          </button>
+        </form>
+
+        <p class="auth-footer">
+          Already have an account? <a href="login.html">Log in</a>
+        </p>
+      </section>
+    </main>
+
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/register.js"></script>
+  </body>
+</html>
