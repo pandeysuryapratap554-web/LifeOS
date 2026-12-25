@@ -15,7 +15,9 @@ function errorHandler(error, request, response, next) {
   response.status(statusCode).json({
     success: false,
     message:
-      statusCode === 500
+      error.isConfigurationError
+        ? 'JWT authentication is not configured on the server.'
+        : statusCode === 500
         ? 'An unexpected error occurred.'
         : error.message || 'Request could not be completed.',
   });

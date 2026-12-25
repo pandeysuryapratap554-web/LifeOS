@@ -1,4 +1,6 @@
 const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const { getJwtSecret } = require('../config/auth');
 const { getDatabasePool } = require('../config/db');
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -134,9 +136,43 @@ async function loginUser(request, response, next) {
       return sendInvalidCredentials(response);
     }
 
+    const token = jwt.sign({ id: user.id }, getJwtSecret(), {
+      expiresIn: '1h',
+    });
+
     return response.status(200).json({
       success: true,
       message: 'Login successful.',
+      token,
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+      },
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+async function getCurrentUser(request, response, next) {
+  try {
+    const databasePool = getDatabasePool();
+    const [users] = await databasePool.execute(
+      'SELECT id, name, email FROM users WHERE id = ? LIMIT 1',
+      [request.authenticatedUserId]
+    );
+    const user = users[0];
+
+    if (!user) {
+      return response.status(401).json({
+        success: false,
+        message: 'Authentication is required.',
+      });
+    }
+
+    return response.status(200).json({
+      success: true,
       user: {
         id: user.id,
         name: user.name,
@@ -151,4 +187,5 @@ async function loginUser(request, response, next) {
 module.exports = {
   registerUser,
   loginUser,
+  getCurrentUser,
 };
